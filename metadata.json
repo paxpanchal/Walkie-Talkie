@@ -1,0 +1,6 @@
+{
+  "name": "FM Logistics Walkie-Talkie",
+  "description": "Local Wi-Fi Push-to-Talk dispatch radio web application and PWA for FM Logistics warehouse operations.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

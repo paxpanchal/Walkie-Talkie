@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="FM Logistics Walkie-Talkie">
+  <rect width="512" height="512" rx="108" fill="#070B12"/>
+  <rect x="24" y="24" width="464" height="464" rx="88" fill="#0E141F" stroke="#1E293B" stroke-width="6"/>
+  <!-- Industrial green outer radio ring -->
+  <circle cx="256" cy="240" r="144" fill="none" stroke="#22C55E" stroke-width="10" opacity="0.28"/>
+  <circle cx="256" cy="240" r="118" fill="none" stroke="#22C55E" stroke-width="6" opacity="0.55"/>
+  <!-- FM Logistics red emblem chevron -->
+  <g transform="translate(256,228)">
+    <path d="M-86 12 L0 -88 L86 12 L62 12 L0 -58 L-62 12 Z" fill="#E30613"/>
+    <path d="M-54 34 L0 -28 L54 34 L34 34 L0 -4 L-34 34 Z" fill="#E30613" opacity="0.9"/>
+    <rect x="-46" y="48" width="92" height="14" rx="7" fill="#22C55E"/>
+  </g>
+  <!-- Bottom FM wordmark bar -->
+  <text x="256" y="438" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="800" fill="#F8FAFC" text-anchor="middle" letter-spacing="6">FM RADIO</text>
+</svg>

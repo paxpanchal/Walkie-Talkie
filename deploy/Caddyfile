@@ -1,0 +1,7 @@
+# Caddyfile – Automatic HTTPS & WSS Reverse Proxy for Mode B (Internet)
+# Replace radio.fmlogistics.example with your permanent domain pointing to this server.
+
+radio.fmlogistics.example {
+    encode gzip
+    reverse_proxy fm-radio:3000
+}

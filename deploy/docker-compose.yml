@@ -1,0 +1,47 @@
+# Self-hosted Mode B (Internet) stack: FM Logistics Walkie-Talkie V2 + Caddy HTTPS + coturn TURN
+# Zero Firebase, zero paid communication APIs.
+
+services:
+  fm-radio:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ..:/app
+    command: sh -c "npm ci && npm run build && NODE_ENV=production npm start"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - RADIO_MODE=internet
+      - PUBLIC_APP_URL=${PUBLIC_APP_URL:-https://radio.fmlogistics.example}
+      - RADIO_ACCESS_CODE=${RADIO_ACCESS_CODE:-}
+      - STUN_URL=${STUN_URL:-stun:radio.fmlogistics.example:3478}
+      - TURN_URL=${TURN_URL:-turn:radio.fmlogistics.example:3478}
+      - TURN_USERNAME=${TURN_USERNAME:-fmradio}
+      - TURN_CREDENTIAL=${TURN_CREDENTIAL:-CHANGE_ME_STRONG_TURN_PASSWORD}
+    restart: unless-stopped
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - fm-radio
+
+  coturn:
+    image: coturn/coturn:4.6-alpine
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
+
+volumes:
+  caddy_data:
+  caddy_config:
